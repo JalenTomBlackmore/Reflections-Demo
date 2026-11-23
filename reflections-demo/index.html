@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>COMP 3301 Reflections Demo</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 16px; background: #f4f4f4; color: #222; }
+    h1 { font-size: 20px; margin: 0 0 8px 0; }
+    h2 { font-size: 17px; margin: 16px 0 6px 0; }
+    #view { width: 960px; max-width: 100%; height: auto; border: 1px solid #999; background: #000; display: block; }
+    .hint { font-size: 12px; color: #555; margin: 4px 0; }
+    .pictures { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pictures figure { margin: 0; font-size: 13px; }
+    .pictures canvas { width: 314px; border: 1px solid #999; display: block; }
+    #results p { margin: 4px 0; font-size: 14px; }
+    #log { max-width: 960px; height: 120px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-y: auto;
+           background: #fff; border: 1px solid #bbb; padding: 6px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<h1>COMP 3301 Reflections Demo</h1>
+<canvas id="view" width="1280" height="720"></canvas>
+<div class="hint">Controls are in the panel at the top right. Keys (click the picture first): M = next method, 1 to 3 = camera pose.</div>
+
+<h2>Test results</h2>
+<div class="hint">Press Run tests in the panel. Right-click a picture to save it.</div>
+<div id="results"></div>
+
+<h2>Log</h2>
+<div id="log"></div>
+
+<!-- Load order matters. Code that runs while a file loads can only use names from the files above it
+     (code inside functions runs later, so it can use any file). -->
+<script src="lib/gl-matrix-min.js"></script>
+<script src="lib/lil-gui.umd.min.js"></script>
+<script src="js/glHelpers.js"></script>
+<script src="js/meshes.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/shading.js"></script>
+<script src="js/methods/noReflection.js"></script>
+<script src="js/methods/ssr.js"></script>
+<script src="js/methods/mirror.js"></script>
+<script src="js/tests.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
